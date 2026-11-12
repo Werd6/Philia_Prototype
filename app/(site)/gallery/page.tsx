@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
 import GalleryGrid from "@/components/GalleryGrid";
 import { CtaBand, PageHero } from "@/components/Blocks";
-import { LOREM, LOREM_SHORT } from "@/lib/content";
+import { PHOTOS } from "@/lib/content";
 
 export const metadata: Metadata = { title: "Gallery" };
 
-export default function GalleryPageV2() {
+export default function GalleryPage() {
   return (
     <>
       <PageHero
         eyebrow="Gallery"
         title={<>Moments <em>worth keeping.</em></>}
-        intro={LOREM}
+        intro="Dinners, workshops, walks, and community events — captions from the Philia photo album."
         scene="celebration"
         tone="pink"
-        label="Galentines celebration"
+        label="Philia picnic"
+        photo={PHOTOS.picnic}
       />
 
       <section className="section">
@@ -25,10 +26,10 @@ export default function GalleryPageV2() {
 
       <CtaBand
         title="Be in the next photo."
-        text={LOREM_SHORT}
+        text="Join a gathering, workshop, or club and be part of the next table."
         actions={[
-          { href: "/v2/programs#upcoming", label: "Attend an event", primary: true },
-          { href: "/v2/get-involved#attend", label: "Join our community" },
+          { href: "/programs#upcoming", label: "Attend an event", primary: true },
+          { href: "/get-involved#attend", label: "Join our community" },
         ]}
       />
     </>

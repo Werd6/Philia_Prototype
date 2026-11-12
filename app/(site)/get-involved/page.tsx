@@ -1,23 +1,24 @@
 import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
-import { Icon, PageIntro, PartnerLogo, PathwayCard, SectionHead } from "@/components/Blocks";
-import { LOREM, LOREM_SHORT, PARTNERS } from "@/lib/content";
+import { Icon, PageHero, PartnerLogo, PathwayCard, SectionHead } from "@/components/Blocks";
+import { CONTACT_INTRO, EMAIL, GET_INVOLVED_INTRO, INSTAGRAM, PARTNERS, PATHS, PHOTOS } from "@/lib/content";
 
 export const metadata: Metadata = { title: "Get Involved" };
-
-const PATHS = [
-  { id: "attend", icon: "calendar", title: "Attend", cta: "See upcoming events", href: "/programs#upcoming", featured: true },
-  { id: "volunteer", icon: "hands", title: "Volunteer", cta: "Offer your time", href: "#contact" },
-  { id: "partner", icon: "link", title: "Partner", cta: "Start a conversation", href: "#contact" },
-  { id: "give", icon: "gift", title: "Give", cta: "Donate", href: "#contact" },
-];
 
 export default function GetInvolvedPage() {
   return (
     <>
-      <PageIntro eyebrow="Get involved" title={<>There’s a seat <em>for you.</em></>} intro={LOREM} />
+      <PageHero
+        eyebrow="Get involved"
+        title={<>There’s a seat <em>for you.</em></>}
+        intro={GET_INVOLVED_INTRO}
+        scene="gathering"
+        tone="blush"
+        label="An open chair at the table"
+        photo={PHOTOS["dinner-table"]}
+      />
 
-      <section className="section-tight">
+      <section className="section">
         <div className="wrap">
           <div className="grid grid-4">
             {PATHS.map((p) => (
@@ -26,9 +27,9 @@ export default function GetInvolvedPage() {
                 id={p.id}
                 icon={<Icon name={p.icon} />}
                 title={p.title}
-                text={LOREM_SHORT}
+                text={p.text}
                 cta={p.cta}
-                href={p.href}
+                href={p.id === "attend" ? "/programs#upcoming" : "#contact"}
                 featured={p.featured}
               />
             ))}
@@ -38,7 +39,11 @@ export default function GetInvolvedPage() {
 
       <section className="section bg-white">
         <div className="wrap">
-          <SectionHead eyebrow="Our partners" title="Walking alongside us" intro={LOREM_SHORT} />
+          <SectionHead
+            eyebrow="Our partners"
+            title="Walking alongside us"
+            intro="Logos will be added once each organization confirms we may use them."
+          />
           <div className="partners">
             {PARTNERS.map((name, i) => (
               <PartnerLogo key={name} name={name} index={i} />
@@ -52,15 +57,15 @@ export default function GetInvolvedPage() {
           <div>
             <p className="eyebrow">Say hello</p>
             <h2>Let’s talk.</h2>
-            <p className="lede">{LOREM_SHORT}</p>
+            <p className="lede">{CONTACT_INTRO}</p>
             <ul className="contact-list">
               <li>
                 <span>Email</span>
-                <a href="mailto:hello@philia.org">hello@philia.org</a>
+                <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
               </li>
               <li>
                 <span>Instagram</span>
-                <a href="https://www.instagram.com/philia.inc/" rel="noopener">
+                <a href={INSTAGRAM} rel="noopener">
                   @philia.inc
                 </a>
               </li>

@@ -14,7 +14,7 @@ export default function NewsletterForm() {
     <div className="newsletter">
       <div>
         <h2 className="newsletter-title">Stay close to the table.</h2>
-        <p className="newsletter-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. One note a month.</p>
+        <p className="newsletter-text">One note a month with gatherings, workshops, and ways to show up.</p>
       </div>
       <form className="newsletter-form" onSubmit={onSubmit}>
         <label htmlFor="newsletter-email" className="sr-only">

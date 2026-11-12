@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Placeholder from "./Placeholder";
-import { GALLERY, type GalleryCategory } from "@/lib/content";
+import Photo from "./Photo";
+import { GALLERY, PHOTOS, type GalleryCategory } from "@/lib/content";
 
 const FILTERS: ("All" | GalleryCategory)[] = ["All", "Dinners", "Workshops", "Walks", "Community events"];
 
@@ -20,11 +20,14 @@ export default function GalleryGrid() {
         ))}
       </div>
       <div className="masonry">
-        {items.map((g) => (
-          <div key={g.label} className={`tile ${g.shape}`}>
-            <Placeholder scene={g.scene} tone={g.tone} label={`${g.label} photograph`} fill />
-          </div>
-        ))}
+        {items.map((g) => {
+          const photo = PHOTOS[g.photo];
+          return (
+            <div key={`${g.photo}-${g.label}`} className={`tile ${g.shape}`}>
+              <Photo src={photo.src} alt={photo.alt} caption={g.label} fill />
+            </div>
+          );
+        })}
       </div>
     </>
   );

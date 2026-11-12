@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { Figtree, Fraunces } from "next/font/google";
 import "./globals.css";
 
@@ -16,13 +17,14 @@ const figtree = Figtree({
 
 export const metadata: Metadata = {
   title: {
-    default: "Philia Inc. | No woman has to walk alone.",
+    default: "Philia Inc. | No immigrant or refugee woman has to walk alone.",
     template: "%s | Philia Inc.",
   },
-  description: "Philia creates intentional spaces where women move from isolation to belonging.",
+  description:
+    "Philia Inc. is a 501(c)(3) nonprofit building community among immigrant and refugee women in Omaha through gatherings, workshops, and lasting friendships.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${fraunces.variable} ${figtree.variable}`}>
       <body>

@@ -1,3 +1,5 @@
+import { FACEBOOK, INSTAGRAM, LINKEDIN, TIKTOK } from "@/lib/content";
+
 const ICONS = {
   instagram: (
     <>
@@ -13,12 +15,19 @@ const ICONS = {
       <path d="M8 10.5V16M8 7.8v.1M11.5 16v-5.5M11.5 13c0-1.5 1-2.5 2.3-2.5S16 11.3 16 13v3" />
     </>
   ),
+  tiktok: (
+    <>
+      <path d="M14.2 4v9.1a3.7 3.7 0 1 1-2.6-3.5" />
+      <path d="M14.2 7.2c1.4 1.2 3.2 1.9 5.1 2" />
+    </>
+  ),
 };
 
-const LINKS: { name: string; icon: keyof typeof ICONS; href?: string }[] = [
-  { name: "Instagram", icon: "instagram", href: "https://www.instagram.com/philia.inc/" },
-  { name: "Facebook", icon: "facebook" },
-  { name: "LinkedIn", icon: "linkedin" },
+const LINKS: { name: string; icon: keyof typeof ICONS; href: string }[] = [
+  { name: "Instagram", icon: "instagram", href: INSTAGRAM },
+  { name: "Facebook", icon: "facebook", href: FACEBOOK },
+  { name: "LinkedIn", icon: "linkedin", href: LINKEDIN },
+  { name: "TikTok", icon: "tiktok", href: TIKTOK },
 ];
 
 export default function SocialLinks() {
@@ -26,12 +35,7 @@ export default function SocialLinks() {
     <ul className="socials" aria-label="Social media">
       {LINKS.map((l) => (
         <li key={l.name}>
-          <a
-            href={l.href}
-            rel={l.href ? "noopener" : undefined}
-            aria-label={l.href ? l.name : `${l.name} (link coming soon)`}
-            title={l.href ? l.name : `${l.name} link coming soon`}
-          >
+          <a href={l.href} rel="noopener" aria-label={l.name} title={l.name}>
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               {ICONS[l.icon]}
             </svg>

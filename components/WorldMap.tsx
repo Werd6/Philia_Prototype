@@ -4,7 +4,7 @@ import type { Topology, GeometryCollection } from "topojson-specification";
 import type { Feature, FeatureCollection, Geometry } from "geojson";
 import countries110 from "world-atlas/countries-110m.json";
 import MapPins from "./MapPins";
-import { COUNTRIES, ORIGIN } from "@/lib/content";
+import { V2_COUNTRIES, ORIGIN } from "@/lib/content";
 
 const WIDTH = 960;
 const HEIGHT = 440;
@@ -28,7 +28,7 @@ function project(lat: number, lon: number) {
 }
 
 export default function WorldMap({
-  countries = COUNTRIES,
+  countries = V2_COUNTRIES,
   hoverLabels = false,
 }: {
   countries?: Country[];

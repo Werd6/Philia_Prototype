@@ -1,8 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import Placeholder from "./Placeholder";
-import type { PhiliaEvent, Scene, Tone } from "@/lib/content";
-import { withBase } from "@/lib/paths";
+import Photo from "./Photo";
+import type { PhiliaEvent, PhotoAsset, Scene, Tone } from "@/lib/content";
+import { PHOTOS } from "@/lib/content";
 
 export function SectionHead({
   eyebrow,
@@ -43,6 +44,7 @@ export function PageHero({
   scene,
   tone,
   label,
+  photo,
 }: {
   eyebrow: string;
   title: ReactNode;
@@ -50,10 +52,15 @@ export function PageHero({
   scene: Scene;
   tone: Tone;
   label: string;
+  photo?: PhotoAsset;
 }) {
   return (
     <section className="page-hero">
-      <Placeholder scene={scene} tone={tone} label={label} fill />
+      {photo ? (
+        <Photo src={photo.src} alt={photo.alt} fill />
+      ) : (
+        <Placeholder scene={scene} tone={tone} label={label} fill />
+      )}
       <div className="hero-scrim" />
       <div className="wrap page-hero-content">
         <p className="eyebrow">{eyebrow}</p>
@@ -64,11 +71,16 @@ export function PageHero({
   );
 }
 
-export function EventCard({ event, compact, base = "" }: { event: PhiliaEvent; compact?: boolean; base?: string }) {
+export function EventCard({ event, compact }: { event: PhiliaEvent; compact?: boolean }) {
+  const photo = event.photo ? PHOTOS[event.photo] : null;
   return (
     <article className={`event-card ${compact ? "is-compact" : ""}`}>
       <div className="event-media">
-        <Placeholder scene={event.scene} tone={event.tone} label="Event photograph" ratio="3 / 2" />
+        {photo ? (
+          <Photo src={photo.src} alt={photo.alt} ratio="3 / 2" />
+        ) : (
+          <Placeholder scene={event.scene} tone={event.tone} label="Event photograph" ratio="3 / 2" />
+        )}
         <div className="event-date" aria-hidden="true">
           <span className="event-month">{event.month}</span>
           <span className="event-day">{event.day}</span>
@@ -81,7 +93,7 @@ export function EventCard({ event, compact, base = "" }: { event: PhiliaEvent; c
           <br />
           {event.place}
         </p>
-        <Link href={withBase(base, "/get-involved#attend")} className="text-link">
+        <Link href="/get-involved#attend" className="text-link">
           Save my seat <span aria-hidden="true">→</span>
         </Link>
       </div>
@@ -116,11 +128,25 @@ export function Quote({
   );
 }
 
-export function VideoPoster({ label, caption, tone = "plum" }: { label: string; caption: string; tone?: Tone }) {
+export function VideoPoster({
+  label,
+  caption,
+  tone = "plum",
+  photo,
+}: {
+  label: string;
+  caption: string;
+  tone?: Tone;
+  photo?: PhotoAsset;
+}) {
   return (
     <figure className="video-poster">
       <div className="video-frame">
-        <Placeholder scene="community" tone={tone} label={label} ratio="16 / 9" />
+        {photo ? (
+          <Photo src={photo.src} alt={photo.alt} ratio="16 / 9" />
+        ) : (
+          <Placeholder scene="community" tone={tone} label={label} ratio="16 / 9" />
+        )}
         <button type="button" className="play" aria-label={`Play: ${caption}`}>
           <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
             <path d="M8 5.5v13l11-6.5Z" fill="currentColor" />
@@ -252,6 +278,13 @@ export function Icon({ name }: { name: string }) {
       return (
         <svg viewBox="0 0 24 24" {...p}>
           <path d="M12 20v-8M12 12c0-4 3-6.5 7-6.5 0 4-3 6.5-7 6.5ZM12 14c0-3-2.4-5-5.5-5 0 3 2.4 5 5.5 5Z" />
+        </svg>
+      );
+    case "check":
+      return (
+        <svg viewBox="0 0 24 24" {...p}>
+          <circle cx="12" cy="12" r="8.5" />
+          <path d="M8.2 12.3 11 15.1 16 9.6" />
         </svg>
       );
     case "calendar":
