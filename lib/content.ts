@@ -538,6 +538,7 @@ export const V2_COUNTRIES: { name: string; lat: number; lon: number }[] = [
 export const ORIGIN = { name: "Omaha", lat: 41.26, lon: -95.93 };
 
 export const TRANSLATE_LANGUAGES = [
+  { code: "en", label: "English" },
   { code: "es", label: "Español" },
   { code: "fr", label: "Français" },
   { code: "ar", label: "العربية" },

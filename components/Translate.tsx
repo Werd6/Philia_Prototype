@@ -26,6 +26,7 @@ function originalPageUrl() {
 
 function translateHref(code?: string) {
   const original = originalPageUrl();
+  if (code === "en") return original;
   if (code && window.location.hostname.endsWith(".translate.goog")) {
     const next = new URL(window.location.href);
     next.searchParams.set("_x_tr_sl", "en");
@@ -39,6 +40,8 @@ function translateHref(code?: string) {
 
 function openTranslated(code?: string) {
   const url = translateHref(code);
+  const here = window.location.href;
+  if (url === here || url === `${window.location.origin}${window.location.pathname}${window.location.search}`) return;
   (window.top ?? window).location.assign(url);
 }
 
