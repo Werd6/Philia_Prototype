@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import Photo from "@/components/Photo";
 import WorldMap from "@/components/WorldMap";
 import { CtaBand, PageHero, Quote, SectionHead } from "@/components/Blocks";

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import LogoMark, { Wordmark } from "./LogoMark";
 import NewsletterForm from "./NewsletterForm";
 import SocialLinks from "./SocialLinks";

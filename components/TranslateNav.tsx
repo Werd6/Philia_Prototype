@@ -14,7 +14,6 @@ function keepTranslation(pathname: string, hash: string) {
 }
 
 function skipLink(a: HTMLAnchorElement, href: string) {
-  if (a.target && a.target !== "_self") return true;
   if (a.hasAttribute("download")) return true;
   return /^(mailto:|tel:|javascript:|#)/i.test(href);
 }
