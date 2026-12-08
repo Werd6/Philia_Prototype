@@ -404,14 +404,22 @@ button {
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow);
 }
-.translate-menu a {
+.translate-menu a,
+.translate-menu button {
   display: block;
+  width: 100%;
   padding: 8px 16px;
   color: var(--ink);
   text-decoration: none;
+  font: inherit;
   font-size: 0.95rem;
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
 }
-.translate-menu a:hover {
+.translate-menu a:hover,
+.translate-menu button:hover {
   background: rgba(253, 228, 214, 0.7);
 }
 
@@ -1386,6 +1394,20 @@ button {
   text-decoration: none;
 }
 .site-footer a:not(.btn):hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.translate-footer button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #e9def2;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+.translate-footer button:hover {
   color: #fff;
   text-decoration: underline;
   text-underline-offset: 4px;
