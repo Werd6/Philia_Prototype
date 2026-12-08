@@ -15,7 +15,7 @@ import {
 } from "@/lib/content";
 
 const BEATS = [
-  { num: "Who we are", title: "A circle of women", href: "/about", link: "Our story", text: WHO, photo: PHOTOS["picnic-group"] },
+  { num: "Who we are", title: "A circle of women", href: "/about", link: "Our story", text: WHO, photo: PHOTOS["studio-founders"] },
   { num: "Why we exist", title: "So no one walks alone", href: "/about#why", link: "Why Philia", text: WHY, photo: PHOTOS["philia-dinner"] },
   { num: "What we do", title: "Gather, walk, and share", href: "/programs", link: "Our programs", text: WHAT, photo: PHOTOS["belonging-workshop"] },
 ];
@@ -88,7 +88,14 @@ export default function Home() {
             photo={PHOTOS.gathering}
           />
           <div>
-            <Quote large quote={HOME_QUOTE.quote} name={HOME_QUOTE.name} theme={HOME_QUOTE.theme} tone={HOME_QUOTE.tone} />
+            <Quote
+              large
+              quote={HOME_QUOTE.quote}
+              name={HOME_QUOTE.name}
+              theme={HOME_QUOTE.theme}
+              tone={HOME_QUOTE.tone}
+              photo={HOME_QUOTE.avatar ? PHOTOS[HOME_QUOTE.avatar] : undefined}
+            />
           </div>
         </div>
       </section>

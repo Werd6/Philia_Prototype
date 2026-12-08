@@ -45,6 +45,7 @@ export function PageHero({
   tone,
   label,
   photo,
+  position,
 }: {
   eyebrow: string;
   title: ReactNode;
@@ -53,11 +54,12 @@ export function PageHero({
   tone: Tone;
   label: string;
   photo?: PhotoAsset;
+  position?: string;
 }) {
   return (
     <section className="page-hero">
       {photo ? (
-        <Photo src={photo.src} alt={photo.alt} fill />
+        <Photo src={photo.src} alt={photo.alt} fill position={position} />
       ) : (
         <Placeholder scene={scene} tone={tone} label={label} fill />
       )}
@@ -107,18 +109,24 @@ export function Quote({
   theme,
   tone = "coral",
   large,
+  photo,
 }: {
   quote: string;
   name: string;
   theme?: string;
   tone?: Tone;
   large?: boolean;
+  photo?: PhotoAsset;
 }) {
   return (
     <figure className={`quote ${large ? "quote-large" : ""}`}>
       <blockquote>“{quote}”</blockquote>
       <figcaption>
-        <Placeholder scene="portrait" tone={tone} label="Portrait" ratio="1 / 1" hideLabel className="quote-avatar" />
+        {photo ? (
+          <Photo src={photo.src} alt={photo.alt} ratio="1 / 1" className="quote-avatar" position="center" />
+        ) : (
+          <Placeholder scene="portrait" tone={tone} label="Portrait" ratio="1 / 1" hideLabel className="quote-avatar" />
+        )}
         <span>
           <span className="quote-name">{name}</span>
           {theme && <span className="quote-theme">{theme}</span>}
@@ -133,17 +141,19 @@ export function VideoPoster({
   caption,
   tone = "plum",
   photo,
+  position,
 }: {
   label: string;
   caption: string;
   tone?: Tone;
   photo?: PhotoAsset;
+  position?: string;
 }) {
   return (
     <figure className="video-poster">
       <div className="video-frame">
         {photo ? (
-          <Photo src={photo.src} alt={photo.alt} ratio="16 / 9" />
+          <Photo src={photo.src} alt={photo.alt} ratio="16 / 9" position={position} />
         ) : (
           <Placeholder scene="community" tone={tone} label={label} ratio="16 / 9" />
         )}

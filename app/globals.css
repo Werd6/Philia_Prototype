@@ -377,6 +377,44 @@ button {
   margin-left: 10px;
 }
 
+.translate {
+  position: relative;
+}
+.translate summary {
+  list-style: none;
+  cursor: pointer;
+  display: inline-block;
+}
+.translate summary::-webkit-details-marker {
+  display: none;
+}
+.translate-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  min-width: 200px;
+  max-height: min(70vh, 420px);
+  overflow: auto;
+  margin: 0;
+  padding: 8px 0;
+  list-style: none;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+}
+.translate-menu a {
+  display: block;
+  padding: 8px 16px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.translate-menu a:hover {
+  background: rgba(253, 228, 214, 0.7);
+}
+
 .menu-toggle {
   display: none;
   margin-left: auto;
@@ -684,6 +722,13 @@ button {
 .quote-avatar {
   width: 52px;
   flex: 0 0 52px;
+  height: 52px;
+  border-radius: 50%;
+}
+.photo.quote-avatar {
+  width: 52px;
+  flex: 0 0 52px;
+  height: 52px;
   border-radius: 50%;
 }
 .quote-name {
@@ -903,12 +948,43 @@ button {
   color: var(--ink-soft);
   margin: 0;
 }
-.history-copy p {
-  color: var(--ink-soft);
-  margin: 0 0 1em;
+.story,
+.story-copy {
+  max-width: 42rem;
 }
-.history-copy p:last-child {
+.story-head {
+  margin-bottom: clamp(36px, 5vw, 56px);
+}
+.story-head h2 {
+  max-width: 16ch;
+}
+.story-block {
+  margin-bottom: clamp(48px, 7vw, 80px);
+}
+.story-block:last-child {
   margin-bottom: 0;
+}
+.story-copy p {
+  color: var(--ink-soft);
+  margin: 0 0 1.15em;
+}
+.story-copy p:last-child {
+  margin-bottom: 0;
+}
+.story-copy h3 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  color: var(--plum-deep);
+}
+.story-close {
+  font-family: var(--font-head);
+  font-style: italic;
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+  color: var(--plum-deep) !important;
+  margin-top: 1.6em !important;
+}
+.story-figure {
+  margin: clamp(32px, 5vw, 48px) 0 0;
 }
 .studies {
   list-style: none;
@@ -1275,7 +1351,7 @@ button {
 }
 .footer-top {
   display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  grid-template-columns: 1.4fr 0.9fr 0.9fr 1fr 0.9fr;
   gap: 40px;
 }
 .footer-tagline {
@@ -1391,6 +1467,14 @@ button {
   }
   .nav .btn {
     margin: 12px 0 0;
+  }
+  .translate-menu {
+    position: static;
+    box-shadow: none;
+    border: 0;
+    max-height: none;
+    padding: 4px 0 8px 12px;
+    background: transparent;
   }
   .split,
   .split.reverse,

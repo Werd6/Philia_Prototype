@@ -15,7 +15,7 @@ export default function GalleryPage() {
         scene="celebration"
         tone="pink"
         label="Philia picnic"
-        photo={PHOTOS.picnic}
+        photo={PHOTOS["studio-founders"]}
       />
 
       <section className="section">

@@ -4,16 +4,38 @@ import { CtaBand, Icon, PageHero, SectionHead } from "@/components/Blocks";
 import {
   ABOUT_BELONGING,
   ABOUT_INTRO,
-  HISTORY_PARAS,
+  HISTORY_HEADING,
+  HISTORY_SECTIONS,
+  HISTORY_TITLE,
   MISSION,
   NAME_MEANING,
   PHOTOS,
   STUDIES,
+  STUDIES_MODEL,
+  STUDIES_NOTE,
   VALUES,
   VISION,
 } from "@/lib/content";
 
 export const metadata: Metadata = { title: "About" };
+
+const STORY_PHOTOS = [
+  {
+    src: PHOTOS["masego-headshot"].src,
+    alt: PHOTOS["masego-headshot"].alt,
+    caption: PHOTOS["masego-headshot"].caption,
+  },
+  {
+    src: PHOTOS["studio-duo"].src,
+    alt: PHOTOS["studio-duo"].alt,
+    caption: PHOTOS["studio-duo"].caption,
+  },
+  {
+    src: PHOTOS["studio-group"].src,
+    alt: PHOTOS["studio-group"].alt,
+    caption: PHOTOS["studio-group"].caption,
+  },
+] as const;
 
 export default function AboutPage() {
   return (
@@ -24,31 +46,46 @@ export default function AboutPage() {
         intro={ABOUT_INTRO}
         scene="portrait"
         tone="plum"
-        label="Founder at a Philia gathering"
-        photo={PHOTOS.gathering}
+        label="Philia founders"
+        photo={PHOTOS["studio-founders"]}
+        position="center 28%"
       />
 
       <section id="story" className="section">
-        <div className="wrap split">
-          <div className="split-media">
-            <Photo src={PHOTOS["philia-dinner"].src} alt={PHOTOS["philia-dinner"].alt} caption={PHOTOS["philia-dinner"].caption} ratio="4 / 5" />
-            <Photo
-              src={PHOTOS.picnic.src}
-              alt={PHOTOS.picnic.alt}
-              caption={PHOTOS.picnic.caption}
-              ratio="1 / 1"
-              className="ph-accent"
-            />
-          </div>
-          <div>
-            <p className="eyebrow">Our history</p>
-            <h2>Six stories, one shared vision.</h2>
-            <div className="history-copy">
-              {HISTORY_PARAS.map((p) => (
-                <p key={p.slice(0, 48)}>{p}</p>
-              ))}
-            </div>
-          </div>
+        <div className="wrap">
+          <article className="story">
+            <header className="story-head">
+              <p className="eyebrow">Our history</p>
+              <h2>{HISTORY_HEADING}</h2>
+              <p className="lede">{HISTORY_TITLE}</p>
+            </header>
+
+            {HISTORY_SECTIONS.map((section, i) => {
+              const photo = STORY_PHOTOS[i];
+              const last = i === HISTORY_SECTIONS.length - 1;
+              return (
+                <div key={section.heading ?? "opening"} className="story-block">
+                  <div className="story-copy">
+                    {section.heading ? <h3>{section.heading}</h3> : null}
+                    {section.paras.map((p) =>
+                      last && p === "Belong. Connect. Thrive." ? (
+                        <p key={p} className="story-close">
+                          {p}
+                        </p>
+                      ) : (
+                        <p key={p.slice(0, 48)}>{p}</p>
+                      ),
+                    )}
+                  </div>
+                  {photo ? (
+                    <figure className="story-figure">
+                      <Photo src={photo.src} alt={photo.alt} caption={photo.caption} ratio="3 / 2" />
+                    </figure>
+                  ) : null}
+                </div>
+              );
+            })}
+          </article>
         </div>
       </section>
 
@@ -78,16 +115,18 @@ export default function AboutPage() {
       <section className="section">
         <div className="wrap">
           <SectionHead eyebrow="Belong. Connect. Thrive." title="Why this work matters" />
-          {ABOUT_BELONGING.map((p) =>
-            p.startsWith("The World Health Organization") ? (
-              <p key={p.slice(0, 40)}>
-                <a href="#studies">The World Health Organization and numerous migration studies</a> identify social
-                connectedness as one of the strongest predictors of immigrant well-being and successful integration.
-              </p>
-            ) : (
-              <p key={p.slice(0, 40)}>{p}</p>
-            ),
-          )}
+          <div className="story-copy">
+            {ABOUT_BELONGING.map((p) =>
+              p.startsWith("The World Health Organization") ? (
+                <p key={p.slice(0, 40)}>
+                  <a href="#studies">The World Health Organization and numerous migration studies</a> identify social
+                  connectedness as one of the strongest predictors of immigrant well-being and successful integration.
+                </p>
+              ) : (
+                <p key={p.slice(0, 40)}>{p}</p>
+              ),
+            )}
+          </div>
         </div>
       </section>
 
@@ -113,8 +152,13 @@ export default function AboutPage() {
           <SectionHead
             eyebrow="Studies that support our work"
             title="Social connectedness matters"
-            intro="Research across public health and migration studies points to belonging as a predictor of well-being. These are the references that inform Philia’s approach."
+            intro={STUDIES_NOTE}
           />
+          <p>
+            <a href={STUDIES_MODEL.href} rel="noopener">
+              {STUDIES_MODEL.label}
+            </a>
+          </p>
           <ul className="studies">
             {STUDIES.map((s) => (
               <li key={s.title}>

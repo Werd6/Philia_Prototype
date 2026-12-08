@@ -19,7 +19,7 @@ export default function ImpactPage() {
         scene="community"
         tone="coral"
         label="Community event, wide shot"
-        photo={PHOTOS["picnic-group"]}
+        photo={PHOTOS["studio-arch"]}
       />
 
       <section className="section">
@@ -62,7 +62,13 @@ export default function ImpactPage() {
               return (
                 <article key={s.name} className="story-card">
                   <Photo src={photo.src} alt={photo.alt} caption={photo.caption} ratio="3 / 2" />
-                  <Quote quote={s.quote} name={s.name} theme={s.theme} tone={s.tone} />
+                  <Quote
+                    quote={s.quote}
+                    name={s.name}
+                    theme={s.theme}
+                    tone={s.tone}
+                    photo={s.avatar ? PHOTOS[s.avatar] : undefined}
+                  />
                 </article>
               );
             })}

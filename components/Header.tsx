@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import LogoMark, { Wordmark } from "./LogoMark";
+import Translate from "./Translate";
 import { NAV } from "@/lib/content";
 
 export default function Header() {
@@ -38,6 +39,7 @@ export default function Header() {
               </Link>
             );
           })}
+          <Translate />
           <Link href="/get-involved" className="btn btn-primary btn-sm">
             Get involved
           </Link>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import LogoMark, { Wordmark } from "./LogoMark";
 import NewsletterForm from "./NewsletterForm";
 import SocialLinks from "./SocialLinks";
+import Translate from "./Translate";
 import { EMAIL, EIN, FOOTER_LINE } from "@/lib/content";
 
 export default function Footer() {
@@ -52,6 +53,7 @@ export default function Footer() {
               Donate
             </Link>
           </div>
+          <Translate variant="footer" />
         </div>
         <div className="footer-bottom">
           <span>© 2026 Philia Inc.</span>

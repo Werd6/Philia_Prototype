@@ -19,7 +19,14 @@ export type PhotoId =
   | "picnic"
   | "dinner-table"
   | "brunch"
-  | "paint-night";
+  | "paint-night"
+  | "masego-headshot"
+  | "diana-headshot"
+  | "penjani-headshot"
+  | "studio-founders"
+  | "studio-group"
+  | "studio-duo"
+  | "studio-arch";
 
 export type PhotoAsset = {
   id: PhotoId;
@@ -89,6 +96,48 @@ export const PHOTOS: Record<PhotoId, PhotoAsset> = {
     caption: "Paint night",
     alt: "Hands painting a canvas that reads Philia at a paint night",
   },
+  "masego-headshot": {
+    id: "masego-headshot",
+    src: "/photos/masego-brown.jpg",
+    caption: "Masego Brown",
+    alt: "Portrait of Masego Brown, Founder and Executive Director of Philia Inc.",
+  },
+  "diana-headshot": {
+    id: "diana-headshot",
+    src: "/photos/diana-mwikisa.jpg",
+    caption: "Diana Mwikisa-Kalilangwe",
+    alt: "Portrait of Diana Mwikisa-Kalilangwe, co-founder of Philia Inc.",
+  },
+  "penjani-headshot": {
+    id: "penjani-headshot",
+    src: "/photos/penjani-blackburn.jpg",
+    caption: "Penjani Blackburn",
+    alt: "Portrait of Penjani Blackburn, co-founder of Philia Inc.",
+  },
+  "studio-founders": {
+    id: "studio-founders",
+    src: "/photos/studio-founders.jpg",
+    caption: "Philia founders",
+    alt: "Studio portrait of Philia founders standing together",
+  },
+  "studio-group": {
+    id: "studio-group",
+    src: "/photos/studio-group.jpg",
+    caption: "Philia founders",
+    alt: "Studio portrait of Philia founders gathered on a sofa",
+  },
+  "studio-duo": {
+    id: "studio-duo",
+    src: "/photos/studio-duo.jpg",
+    caption: "Studio portrait",
+    alt: "Two Philia founders sitting together in a studio portrait",
+  },
+  "studio-arch": {
+    id: "studio-arch",
+    src: "/photos/studio-arch.jpg",
+    caption: "Philia founders",
+    alt: "Studio portrait of Philia founders in front of a white arch",
+  },
 };
 
 export const EMAIL = "hello@philiainc.org";
@@ -133,14 +182,50 @@ export const ABOUT_BELONGING = [
   "Because belonging is more than a feeling. It is the foundation for connection, confidence, and thriving.",
 ];
 
-export const HISTORY_PARAS = [
-  "Sometimes, the beginnings of something extraordinary happen in the simplest of places. For Philia Inc., it began with three women, a local cafe, and a conversation about what it means to find belonging in a new country.",
-  "In September 2025, Masego Brown, Diana Mwikisa-Kalilangwe, and Megan Norton-Newbanks met at a local cafe, each carrying her own story of transition, change, and finding her place in a new cultural landscape. Masego shared her experience of moving from South Africa to the United States. Diana reflected on her journey from Zambia, while Megan shared her perspective as an Adult Third Culture Kid and someone who understood the experience of being a hidden immigrant in her own country.",
-  "As the conversation unfolded, so much more emerged than stories of moving from one country to another. They talked about the challenges, celebrations, unexpected griefs, questions, and discoveries that accompany moving to a new country. They recognized the shared experiences that often go unseen: the courage it takes to begin again, the complexity of navigating unfamiliar environments, and the longing to find people who understand.",
-  "It was during this conversation that Masego shared a vision: to create a community where immigrant women could come together, share their stories, exchange resources, and build meaningful, lasting relationships. A community that would walk alongside women arriving in a new country, as well as those preparing to transition out of a state or country. A place where no woman would have to navigate the journey alone.",
-  "That vision struck a chord. As Masego shared her idea with other immigrant women, she discovered that the desire for community, connection, and belonging was something they shared. Each woman had her own immigrant story. Each understood, in her own way, the experience of navigating a new culture, building relationships, finding resources, and seeking a sense of home.",
-  "Six women, six immigrant stories, and one shared vision. What began as a conversation between three women grew into a collective commitment among six co-founders. We brought our individual experiences, perspectives, talents, skills, time, and networks to the table, committing ourselves to a shared mission of creating a community where women could find connection, support, and belonging.",
-  "Philia was not built on one person's story or one person's vision alone. It was built on the collective experiences of six women who understood the importance of community because they had experienced the need for it themselves. Our different journeys became common ground, and our shared desire to make a difference became the foundation of Philia Inc.",
+export const HISTORY_HEADING = "The story of Philia Inc.";
+export const HISTORY_TITLE = "One woman's journey, six women's stories, one shared vision.";
+
+export const HISTORY_SECTIONS: { heading?: string; paras: string[] }[] = [
+  {
+    paras: [
+      "Every meaningful vision begins somewhere. For Philia Inc., it began with one woman's personal journey of finding belonging in a new country and the extraordinary impact of women who came alongside her.",
+      "Philia was born from the lived experience and vision of its founder, Masego Brown.",
+      "After moving from South Africa to the United States, Masego experienced firsthand the challenges of navigating a new country, adapting to an unfamiliar culture, and finding her place in a new community. Like many immigrant women, her journey was filled with moments of uncertainty, adjustment, resilience, and the desire to feel connected and accepted.",
+      "But along the way, something beautiful happened.",
+      "Women came alongside her. They welcomed her, extended friendship, shared resources, offered encouragement, and created spaces where she felt seen, valued, and supported. Through these meaningful relationships, Masego discovered the transformative power of community and belonging.",
+      "What began as a journey of surviving in a new country became a journey of thriving because of the women who walked alongside her.",
+      "These friendships profoundly shaped her life. She recognized that belonging was not simply about finding a place to live, but about finding people who make that place feel like home.",
+      "Out of gratitude for the community that had embraced her, Masego felt a deep desire to give back and create that same experience for other immigrant and refugee women. She envisioned a community where women from diverse cultures and backgrounds could build authentic friendships, share their stories, exchange resources, support one another, and discover opportunities to grow and thrive.",
+      "She gave that vision a name: Philia, inspired by the Greek word for affectionate friendship and the deep bonds of connection between people.",
+      "With that name came a clear vision and mission: to cultivate a welcoming community where immigrant and refugee women could experience belonging, build meaningful relationships, and thrive together.",
+    ],
+  },
+  {
+    heading: "From a personal vision to a shared commitment",
+    paras: [
+      "In the months leading up to September 2025, Masego began sharing her vision for Philia with Diana Mwikisa-Kalilangwe and Freda Tau, inviting them to join her in building the community she had envisioned.",
+      "In September 2025, Masego brought Diana, Freda, and Megan Norton-Newbanks together at a local café to share more about Philia and explore what it could become.",
+      "What began as a conversation about one woman's vision soon became a meaningful exchange of personal stories, experiences, and shared understanding.",
+      "Masego reflected on her journey from South Africa, Diana shared her experiences coming from Zambia and Botswana, Freda shared her immigration journey with her family from Botswana, and Megan offered her perspective as an Adult Third Culture Kid who understood the complexities of navigating cultural identity and belonging.",
+      "As the women shared their stories, they discovered common threads woven throughout their different journeys: the challenges of adapting to unfamiliar environments, the courage required to begin again, the importance of meaningful relationships, and the universal desire to be seen, accepted, and understood.",
+      "Each woman connected with the vision in her own way. They recognized the need for a community like Philia and the difference it could make in the lives of other women navigating similar experiences.",
+      "What began as Masego's personal testimony and desire to give back was becoming something greater: a vision embraced by women who believed in its purpose and wanted to help bring it to life.",
+    ],
+  },
+  {
+    heading: "Six women, one shared commitment",
+    paras: [
+      "As Philia began taking shape, two additional women joined the founding team — Ashley Chitanda and Penjani Blackburn — bringing their own experiences, perspectives, skills, and passion for serving the community.",
+      "Together, these six women committed to transforming the vision into a living, growing organization.",
+      "Each brought something unique to the table: personal experiences, cultural perspectives, professional expertise, relationships, creativity, and a willingness to invest time and energy into building something meaningful.",
+      "While Philia's vision originated from Masego's personal journey, its growth has been made possible through the collective dedication of women who believed in that vision and chose to build it together.",
+      "What began as one woman's story of overcoming became a shared commitment to helping other women experience the same transformative power of friendship, connection, and belonging.",
+      "Today, Philia Inc. continues to grow through the passion, dedication, and collaboration of its founding team, leadership, volunteers, partners, and the women who make up its community.",
+      "Our story is a reminder that one person's experience can inspire a vision, and when others come alongside that vision with a shared purpose, something extraordinary can grow.",
+      "Philia is more than an organization. It is a community built on the belief that no immigrant or refugee woman should have to navigate life's transitions alone.",
+      "Belong. Connect. Thrive.",
+    ],
+  },
 ];
 
 export const VISION =
@@ -178,11 +263,11 @@ export const VALUES = [
 export const TEAM_INTRO = "These are the founders of Philia.";
 
 export const TEAM = [
-  { name: "Masego Brown", role: "Founder and Executive Director", tone: "coral" as Tone },
-  { name: "Diana Mwikisa-Kalilangwe", role: "Co-founder", tone: "lavender" as Tone },
+  { name: "Masego Brown", role: "Founder and Executive Director", tone: "coral" as Tone, photo: "masego-headshot" as PhotoId },
+  { name: "Diana Mwikisa-Kalilangwe", role: "Co-founder", tone: "lavender" as Tone, photo: "diana-headshot" as PhotoId },
   { name: "Megan Norton-Newbanks", role: "Co-founder", tone: "pink" as Tone },
   { name: "Freda Tau", role: "Co-founder / Leadership team", tone: "blush" as Tone },
-  { name: "Penjani Blackburn", role: "Co-founder", tone: "plum" as Tone },
+  { name: "Penjani Blackburn", role: "Co-founder", tone: "plum" as Tone, photo: "penjani-headshot" as PhotoId },
   { name: "Ashley Chitanda", role: "Co-founder", tone: "coral" as Tone },
 ];
 
@@ -198,13 +283,18 @@ export const PROGRAMS_INTRO =
 export const PROGRAMS = [
   {
     title: "Monthly Gatherings",
-    text: "Regular gatherings where women can connect, build friendships, share experiences, and create a sense of belonging. Brunch and learns, museum tours, dinners, and picnics.",
+    text: "Regular gatherings where women can connect, build friendships, share experiences, and create a sense of belonging in a welcoming community. Brunch and learns, museum tours, dinners, and picnics.",
     photo: "picnic-group" as PhotoId,
   },
   {
     title: "Interest-Based Clubs",
-    text: "Small groups around shared passions. Our health and wellbeing club includes running, pickleball, and 75 Hard, with cooking classes for women who want to learn and connect in the kitchen.",
+    text: "Our Health and Wellbeing Club is a space to stay active and build relationships: running, walking, pickleball, the 75 Hard challenge, and book club.",
     photo: "abide-5k" as PhotoId,
+  },
+  {
+    title: "Cooking Classes",
+    text: "Small groups in the kitchen where women connect, learn, and enjoy time together around a shared meal.",
+    photo: "restaurant" as PhotoId,
   },
   {
     title: "Story-Centered Engagement",
@@ -219,25 +309,16 @@ export const PROGRAMS = [
   {
     title: "Mentorship",
     text: "Meaningful connections that provide encouragement, guidance, support, and opportunities for women to learn and grow together.",
-    photo: "restaurant" as PhotoId,
+    photo: "philia-dinner" as PhotoId,
   },
   {
     title: "Volunteer",
     text: "We serve alongside Femi's Heart Foundation, Little Stars Foundation, Omaha Welcomes the Stranger, and the Women's Conference.",
-    photo: "gathering" as PhotoId,
+    photo: "studio-duo" as PhotoId,
   },
 ];
 
-export const COMING_PROGRAMS = [
-  {
-    title: "Walking and Running Club",
-    text: "A dedicated walking and running club so women can move, talk, and train together throughout the year.",
-  },
-  {
-    title: "Book Club",
-    text: "A book club for women who want to read, discuss, and keep showing up for one another.",
-  },
-];
+export const COMING_PROGRAMS: { title: string; text: string }[] = [];
 
 export type PhiliaEvent = {
   title: string;
@@ -281,6 +362,7 @@ export const QUOTES = [
     theme: "Co-founder",
     tone: "lavender" as Tone,
     photo: "picnic-group" as PhotoId,
+    avatar: "diana-headshot" as PhotoId,
   },
   {
     quote:
@@ -289,6 +371,7 @@ export const QUOTES = [
     theme: "Co-founder",
     tone: "pink" as Tone,
     photo: "gathering" as PhotoId,
+    avatar: "penjani-headshot" as PhotoId,
   },
 ];
 
@@ -306,24 +389,28 @@ export const GALLERY: {
   category: GalleryCategory;
   shape: "wide" | "tall" | "square";
 }[] = [
+  { photo: "studio-founders", label: "Philia founders", category: "Community events", shape: "wide" },
+  { photo: "studio-group", label: "Philia founders", category: "Community events", shape: "wide" },
   { photo: "gathering", label: "Monthly gathering", category: "Community events", shape: "wide" },
   { photo: "abide-5k", label: "Abide 5k run", category: "Walks", shape: "tall" },
   { photo: "belonging-workshop", label: "Philia Belonging Workshop", category: "Workshops", shape: "wide" },
   { photo: "philia-dinner", label: "Philia Dinner", category: "Dinners", shape: "wide" },
   { photo: "picnic-group", label: "Philia Picnic", category: "Community events", shape: "square" },
+  { photo: "studio-duo", label: "Studio portrait", category: "Community events", shape: "tall" },
   { photo: "restaurant", label: "Restaurant gathering", category: "Dinners", shape: "wide" },
   { photo: "picnic", label: "Philia Picnic", category: "Community events", shape: "wide" },
   { photo: "dinner-table", label: "Dinner", category: "Dinners", shape: "tall" },
+  { photo: "studio-arch", label: "Philia founders", category: "Community events", shape: "square" },
   { photo: "brunch", label: "Brunch and learn", category: "Workshops", shape: "tall" },
   { photo: "paint-night", label: "Paint night", category: "Workshops", shape: "tall" },
 ];
 
 export const HOME_STRIP: PhotoId[] = [
-  "dinner-table",
+  "studio-founders",
   "abide-5k",
   "picnic-group",
   "belonging-workshop",
-  "paint-night",
+  "studio-group",
 ];
 
 export const PARTNERS = [
@@ -386,6 +473,14 @@ export const CONTACT_TOPICS = [
   "Other",
 ];
 
+export const STUDIES_NOTE =
+  "We like how Refugee Women Rising places research beside the work. These are the references that inform Philia’s approach.";
+
+export const STUDIES_MODEL = {
+  label: "Refugee Women Rising — Studies that support this work",
+  href: "https://www.refugeewomenrising.org/studies-support",
+};
+
 export const STUDIES = [
   {
     title: "Immigrant and Refugee Social Networks and Health Outcomes",
@@ -441,3 +536,21 @@ export const V2_COUNTRIES: { name: string; lat: number; lon: number }[] = [
 ].sort((a, b) => a.name.localeCompare(b.name));
 
 export const ORIGIN = { name: "Omaha", lat: 41.26, lon: -95.93 };
+
+export const TRANSLATE_LANGUAGES = [
+  { code: "es", label: "Español" },
+  { code: "fr", label: "Français" },
+  { code: "ar", label: "العربية" },
+  { code: "sw", label: "Kiswahili" },
+  { code: "so", label: "Soomaali" },
+  { code: "pt", label: "Português" },
+  { code: "zh-CN", label: "中文" },
+  { code: "vi", label: "Tiếng Việt" },
+  { code: "ne", label: "नेपाली" },
+  { code: "am", label: "አማርኛ" },
+  { code: "ny", label: "Chichewa" },
+  { code: "tn", label: "Setswana" },
+  { code: "sn", label: "chiShona" },
+  { code: "af", label: "Afrikaans" },
+  { code: "zu", label: "isiZulu" },
+] as const;

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Photo from "@/components/Photo";
 import Placeholder from "@/components/Placeholder";
 import { CtaBand, PageHero, SectionHead, VideoPoster } from "@/components/Blocks";
 import { BOARD, PHOTOS, TEAM, TEAM_INTRO } from "@/lib/content";
@@ -15,7 +16,8 @@ export default function TeamPage() {
         scene="portrait"
         tone="lavender"
         label="Team portrait"
-        photo={PHOTOS["picnic-group"]}
+        photo={PHOTOS["studio-founders"]}
+        position="center 32%"
       />
 
       <section className="section">
@@ -24,7 +26,8 @@ export default function TeamPage() {
             label="Welcome message video"
             caption="A welcome from our Executive Director — video coming soon."
             tone="lavender"
-            photo={PHOTOS.gathering}
+            photo={PHOTOS["masego-headshot"]}
+            position="center"
           />
           <div>
             <p className="eyebrow">A welcome</p>
@@ -41,13 +44,20 @@ export default function TeamPage() {
         <div className="wrap">
           <SectionHead eyebrow="Leadership" title="Our founders" center />
           <div className="grid grid-3">
-            {TEAM.map((m) => (
-              <article key={m.name} className="team-card">
-                <Placeholder scene="portrait" tone={m.tone} label="Headshot coming soon" ratio="4 / 5" />
-                <h3>{m.name}</h3>
-                <p className="team-role">{m.role}</p>
-              </article>
-            ))}
+            {TEAM.map((m) => {
+              const photo = m.photo ? PHOTOS[m.photo] : null;
+              return (
+                <article key={m.name} className="team-card">
+                  {photo ? (
+                    <Photo src={photo.src} alt={photo.alt} ratio="4 / 5" position="center" />
+                  ) : (
+                    <Placeholder scene="portrait" tone={m.tone} label="Headshot coming soon" ratio="4 / 5" />
+                  )}
+                  <h3>{m.name}</h3>
+                  <p className="team-role">{m.role}</p>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>

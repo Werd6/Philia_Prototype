@@ -37,20 +37,22 @@ export default function ProgramsPage() {
         </div>
       </section>
 
-      <section className="section bg-white">
-        <div className="wrap">
-          <SectionHead eyebrow="Coming next" title="Growing with our community" />
-          <div className="coming">
-            {COMING_PROGRAMS.map((c) => (
-              <div key={c.title} className="coming-item">
-                <h3>{c.title}</h3>
-                <p>{c.text}</p>
-                <span className="pill">Coming soon</span>
-              </div>
-            ))}
+      {COMING_PROGRAMS.length > 0 ? (
+        <section className="section bg-white">
+          <div className="wrap">
+            <SectionHead eyebrow="Coming next" title="Growing with our community" />
+            <div className="coming">
+              {COMING_PROGRAMS.map((c) => (
+                <div key={c.title} className="coming-item">
+                  <h3>{c.title}</h3>
+                  <p>{c.text}</p>
+                  <span className="pill">Coming soon</span>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ) : null}
 
       <section id="upcoming" className="section anchor">
         <div className="wrap">
